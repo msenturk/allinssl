@@ -121,17 +121,17 @@ export const useController = (): LayoutControllerExposes => {
     // 手动添加带有子菜单
     const privateCaMenu: MenuOption = {
       key: "privateCa",
-      label: "私有CA",
+      label: $t("t_0_1756203020746"),
       icon: () => h(NIcon, null, () => h(ShieldOutline)),
       children: [
         {
           key: "privateCaManage",
-          label: () => <RouterLink to="/private-ca-manage">CA管理</RouterLink>,
+          label: () => <RouterLink to="/private-ca-manage">{$t("t_30_1770300000031")}</RouterLink>,
           // icon: renderIcon("privateCaManage"),
         },
         {
           key: "privateCaCert",
-          label: () => <RouterLink to="/private-ca-cert">私有证书</RouterLink>,
+          label: () => <RouterLink to="/private-ca-cert">{$t("t_31_1770300000032")}</RouterLink>,
           // icon: renderIcon("privateCaCert"),
         },
       ],

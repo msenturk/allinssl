@@ -4,6 +4,7 @@ import (
 	"ALLinSSL/backend/internal/monitor"
 	"ALLinSSL/backend/public"
 	"ALLinSSL/static"
+	"fmt"
 	"github.com/gin-gonic/gin"
 	"net/http"
 	"strings"
@@ -53,7 +54,7 @@ func AddMonitor(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "添加成功")
+	public.SuccessMsg(c, public.T(c, "add.success"))
 	return
 }
 
@@ -83,7 +84,7 @@ func UpdMonitor(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "修改成功")
+	public.SuccessMsg(c, public.T(c, "update.success"))
 	return
 }
 
@@ -101,7 +102,7 @@ func DelMonitor(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 	return
 }
 
@@ -120,7 +121,7 @@ func SetMonitor(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "操作成功")
+	public.SuccessMsg(c, public.T(c, "operation.success"))
 	return
 }
 
@@ -166,36 +167,36 @@ func GetErrRecord(c *gin.Context) {
 func FileAddMonitor(c *gin.Context) {
 	file, err := c.FormFile("file")
 	if err != nil {
-		public.FailMsg(c, "上传文件失败: "+err.Error())
+		public.FailMsg(c, fmt.Sprintf("%s: %s", public.T(c, "upload.failed"), err.Error()))
 		return
 	}
 	if file.Size > 10*1024*1024 { // 限制文件大小为10MB
-		public.FailMsg(c, "上传文件过大，最大限制10MB")
+		public.FailMsg(c, public.T(c, "upload.too.large"))
 		return
 	}
 	data, err := monitor.ParseMonitorFile(file)
 	if err != nil {
-		public.FailMsg(c, "文件解析失败: "+err.Error())
+		public.FailMsg(c, fmt.Sprintf("%s: %s", public.T(c, "parse.failed"), err.Error()))
 		return
 	}
 	if len(data) == 0 {
-		public.FailMsg(c, "文件中没有有效的监控数据")
+		public.FailMsg(c, public.T(c, "monitor.no.valid.data"))
 		return
 	}
 
 	err = monitor.MultiAddMonitor(data)
 	if err != nil {
-		public.FailMsg(c, "文件导入失败: "+err.Error())
+		public.FailMsg(c, fmt.Sprintf("%s: %s", public.T(c, "import.failed"), err.Error()))
 		return
 	}
-	public.SuccessMsg(c, "文件导入成功")
+	public.SuccessMsg(c, public.T(c, "import.success"))
 	return
 }
 
 func GetTemplate(c *gin.Context) {
 	t := c.Query("type")
 	if t == "" {
-		c.String(http.StatusBadRequest, "参数 type 不能为空")
+		c.String(http.StatusBadRequest, public.T(c, "id.required"))
 		return
 	}
 
@@ -208,13 +209,13 @@ func GetTemplate(c *gin.Context) {
 
 	filePath, ok := fileMap[strings.ToLower(t)]
 	if !ok {
-		c.String(http.StatusBadRequest, "不支持的类型")
+		c.String(http.StatusBadRequest, public.T(c, "unsupported.type"))
 		return
 	}
 
 	data, err := static.MonitorTemplatesFS.ReadFile(filePath)
 	if err != nil {
-		c.String(http.StatusInternalServerError, "模板文件读取失败")
+		c.String(http.StatusInternalServerError, public.T(c, "monitor.template.read.failed"))
 		return
 	}
 

@@ -7,6 +7,7 @@ import {
 
 import { useStore } from "./useStore";
 import { useController } from "./useController";
+import { $t } from "@locales/index";
 import BaseComponent from "@components/BaseLayout";
 import GeneralSettings from "./components/GeneralSettings";
 import NotificationSettings from "./components/NotificationSettings";
@@ -48,7 +49,7 @@ export default defineComponent({
                       <div class="flex items-center mb-6">
                         {renderIcon("SettingFilled")}
                         <h2 class="ml-2 text-[1.8rem] font-semibold">
-                          {tabOptions.value[0]?.title || "常用设置"}
+                          {tabOptions.value[0]?.title || $t("t_0_1770300000001")}
                         </h2>
                       </div>
                       <GeneralSettings />
@@ -58,7 +59,7 @@ export default defineComponent({
                   {/* 告警通知 */}
 				  <div>
 					<NotificationSettings
-                      title={tabOptions.value[1]?.title || "告警通知"}
+                      title={tabOptions.value[1]?.title || $t("t_1_1770300000002")}
                     />
 				  </div>
 
@@ -68,7 +69,7 @@ export default defineComponent({
                       <div class="flex items-center mb-6">
                         {renderIcon("InfoCircleFilled")}
                         <h2 class="ml-2 text-[1.8rem] font-semibold">
-                          {tabOptions.value[2]?.title || "关于我们"}
+                          {tabOptions.value[2]?.title || $t("t_2_1770300000003")}
                         </h2>
                       </div>
                       <AboutSettings />

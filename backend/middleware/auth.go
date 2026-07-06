@@ -151,7 +151,7 @@ func checkApiKey(c *gin.Context) bool {
 	}
 	apiKey := public.GetSettingIgnoreError("api_key")
 	if apiKey == "" {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "未开启api"})
+		c.JSON(http.StatusBadRequest, gin.H{"error": public.T(c, "unsupported.provider")})
 		c.Abort()
 		return false
 	}

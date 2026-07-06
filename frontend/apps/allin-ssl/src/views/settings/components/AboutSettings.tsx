@@ -45,7 +45,7 @@ export default defineComponent({
 			<div class="about-settings">
 				<div class="mb-4">
 					<div class="flex items-center mb-6 mt-2">
-						<h2 class={`${styles.sectionTitle} ml-2 text-[1.8rem] font-semibold`}>版本信息</h2>
+						<h2 class={`${styles.sectionTitle} ml-2 text-[1.8rem] font-semibold`}>{$t("t_23_1770300000024")}</h2>
 					</div>
 					<NSpace vertical size={24}>
 						<NDescriptions bordered>
@@ -59,7 +59,7 @@ export default defineComponent({
 													class="text-[1.4rem] text-primary cursor-pointer font-medium inline-block px-[.8rem] py-[.4rem]"
 													onClick={goToGitHub}
 												>
-													{versionData.value.new_version} 可用
+													{versionData.value.new_version} {$t("t_24_1770300000025")}
 												</span>
 											</NBadge>
 										</div>
@@ -84,13 +84,13 @@ export default defineComponent({
 				{hasUpdate.value && versionData.value && (
 					<div class="mb-4">
 						<div class="flex items-center mb-6 mt-2">
-							<h2 class={`${styles.sectionTitle} ml-2 text-[1.8rem] font-semibold`}>发现新版本</h2>
+							<h2 class={`${styles.sectionTitle} ml-2 text-[1.8rem] font-semibold`}>{$t("t_24_1770300000025")}</h2>
 						</div>
-						<NAlert type="info" title={`新版本 ${versionData.value.new_version} 已发布`} class="mb-[1.6rem]">
+						<NAlert type="info" title={$t("t_25_1770300000026", { version: versionData.value.new_version })} class="mb-[1.6rem]">
 							<div class="text-[1.4rem]">
-								<div class="mb-[1.2rem] text-[1.4rem]">发布日期: {versionData.value.date}</div>
+								<div class="mb-[1.2rem] text-[1.4rem]">{$t("t_26_1770300000027")} {versionData.value.date}</div>
 								<div class="mb-[1.2rem] text-[1.4rem]">
-									<strong>更新内容:</strong>
+									<strong>{$t("t_27_1770300000028")}</strong>
 								</div>
 								<div class="whitespace-pre-line text-color5 text-[1.3rem] leading-relaxed">
 									{versionData.value.log.replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n')}
@@ -101,7 +101,7 @@ export default defineComponent({
 											<NIcon size="18" class="mr-2">
 												<LogoGithub />
 											</NIcon>
-											前往GitHub下载
+											{$t("t_28_1770300000029")}
 										</div>
 									</NButton>
 								</div>
@@ -112,7 +112,7 @@ export default defineComponent({
 
 				<div class="mb-4">
 					<div class="flex items-center mb-6 mt-2">
-						<h2 class={`${styles.sectionTitle} ml-2 text-[1.8rem] font-semibold`}>关于产品</h2>
+						<h2 class={`${styles.sectionTitle} ml-2 text-[1.8rem] font-semibold`}>{$t("t_29_1770300000030")}</h2>
 					</div>
 					<div class="about-content bg-[var(--setting-input-bg2)] px-[2rem] py-[2.4rem] rounded-[6px]">
 						<p class="leading-relaxed">
@@ -120,9 +120,7 @@ export default defineComponent({
 							<br />
 							<p class="text-[1.6rem] font-semibold text-primary mb-[2rem]">{$t('t_35_1746773362992')}</p>
 							<span class="text-[1.4rem] mb-[1rem] text-color5">
-								{$t(
-									'本工具可帮助用户轻松管理多个网站的SSL证书，提供自动化的证书申请、更新和部署流程，并实时监控证书状态，确保网站安全持续运行。',
-								)}
+								{$t('t_32_1770300000033')}
 								<ul class="list-disc pl-[2rem] mt-[2rem]">
 									<li class="mb-[1rem]">
 										<span class="text-[1.4rem]">{$t('t_36_1746773348989')}</span>

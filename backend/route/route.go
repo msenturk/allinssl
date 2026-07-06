@@ -141,12 +141,12 @@ func Register(r *gin.Engine) {
 	r.NoRoute(func(c *gin.Context) {
 		// 如果是 API 请求，返回 JSON 的 404
 		if strings.HasPrefix(c.Request.URL.Path, "/v1/") {
-			public.FailMsg(c, "请求的资源不存在")
+			public.FailMsg(c, public.T(c, "resource.not.found"))
 			return
 		}
 		data, err := static.BuildFS.ReadFile("build/index.html")
 		if err != nil {
-			c.String(http.StatusInternalServerError, "页面加载失败")
+			c.String(http.StatusInternalServerError, public.T(c, "page.load.failed"))
 			return
 		}
 		c.Data(http.StatusOK, "text/html; charset=utf-8", data)

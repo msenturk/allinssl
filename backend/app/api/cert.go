@@ -44,11 +44,11 @@ func UploadCert(c *gin.Context) {
 	form.Cert = strings.TrimSpace(form.Cert)
 
 	if form.Key == "" {
-		public.FailMsg(c, "名称不能为空")
+		public.FailMsg(c, public.T(c, "name.required"))
 		return
 	}
 	if form.Cert == "" {
-		public.FailMsg(c, "类型不能为空")
+		public.FailMsg(c, public.T(c, "type.required"))
 		return
 	}
 	sha256, err := cert.UploadCert(form.Key, form.Cert)
@@ -70,7 +70,7 @@ func DelCert(c *gin.Context) {
 		return
 	}
 	if form.ID == "" {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	err = cert.DelCert(form.ID)
@@ -78,7 +78,7 @@ func DelCert(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 	return
 }
 
@@ -86,7 +86,7 @@ func DownloadCert(c *gin.Context) {
 	ID := c.Query("id")
 
 	if ID == "" {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	certData, err := cert.GetCert(ID)

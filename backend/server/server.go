@@ -1,6 +1,7 @@
 package server
 
 import (
+	"ALLinSSL/backend/i18n"
 	"ALLinSSL/backend/middleware"
 	"ALLinSSL/backend/public"
 	"ALLinSSL/backend/route"
@@ -22,12 +23,14 @@ func Run() error {
 	public.ReloadConfig()
 	public.InitLogger(public.LogPath)
 	defer public.CloseLogger()
+	i18n.Init()
 	r := gin.Default()
 
-	store := memstore.NewStore([]byte("secret")) // 只在内存中，不持久化
+	store := memstore.NewStore([]byte("secret")) // only in memory, not persisted
 	r.Use(sessions.Sessions(public.SessionKey, store))
 	r.Use(middleware.LoggerMiddleware())
 	r.Use(gzip.Gzip(gzip.DefaultCompression))
+	r.Use(middleware.LocaleMiddleware())
 	gob.Register(time.Time{})
 	r.Use(middleware.SessionAuthMiddleware())
 	// r.Use(middleware.OpLoggerMiddleware())

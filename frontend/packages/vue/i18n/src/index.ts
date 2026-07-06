@@ -21,7 +21,7 @@ export const useLocale = (
 	scanFiles: Record<string, () => Promise<any>>,
 ): LocaleReturn => {
 	// 当前激活的语言
-	const locale = useLocalStorage<string>('locales-active', 'zhCN')
+	const locale = useLocalStorage<string>('locales-active', 'enUS')
 
 	const fileExt = i18nConfig?.fileExt || 'js'
 
@@ -39,7 +39,7 @@ export const useLocale = (
 	// 创建国际化实例
 	const i18n = createI18n({
 		legacy: false,
-		locale: locale.value || 'zhCN', // 设置默认语言
+		locale: locale.value || 'enUS', // default language
 		fallbackLocale: 'enUS',
 		...i18nConfig,
 	}) as I18n

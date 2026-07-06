@@ -4,11 +4,10 @@ import { useLocale } from '@baota/i18n'
 import zhCN from './model/zhCN.json'
 import enUS from './model/enUS.json'
 
-// 使用 i18n 插件
 export const { i18n, $t, locale, localeOptions } = useLocale(
 	{
 		messages: { zhCN, enUS },
-		locale: 'zhCN',
+		locale: 'enUS',
 		fileExt: 'json'
 	},
 	import.meta.glob([`./model/*.json`], {

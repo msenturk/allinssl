@@ -207,7 +207,7 @@ export const useController = () => {
       return;
     }
     useModal({
-      title: "添加钉钉通知",
+      title: $t("t_3_1770300000004"),
       area: 650,
       component: DingtalkChannelModel,
       footer: true,
@@ -222,11 +222,11 @@ export const useController = () => {
    */
   const openAddWecomChannelModal = (limit: number = 1) => {
     if (limit >= 1) {
-      message.warning("企业微信通知渠道已达到上限");
+      message.warning($t("t_6_1770300000007"));
       return;
     }
     useModal({
-      title: "添加企业微信通知",
+      title: $t("t_5_1770300000006"),
       area: 650,
       component: WecomChannelModel,
       footer: true,
@@ -313,7 +313,7 @@ export const useController = () => {
       });
     } else if (item.type === "dingtalk") {
       useModal({
-        title: "编辑钉钉通知",
+        title: $t("t_7_1770300000008"),
         area: 650,
         component: DingtalkChannelModel,
         componentProps: {
@@ -324,7 +324,7 @@ export const useController = () => {
       });
     } else if (item.type === "workwx") {
       useModal({
-        title: "编辑企业微信通知",
+        title: $t("t_8_1770300000009"),
         area: 650,
         component: WecomChannelModel,
         componentProps: {
@@ -441,31 +441,31 @@ export const useGeneralSettingsController = () => {
       required: true,
       type: "number",
       trigger: ["input", "blur"],
-      message: "请输入超时时间",
+      message: $t("t_9_1770300000010"),
     },
     secure: {
       required: true,
       trigger: ["input", "blur"],
-      message: "请输入安全入口",
+      message: $t("t_10_1770300000011"),
     },
     username: {
       required: true,
       trigger: ["input", "blur"],
-      message: "请输入管理员账号",
+      message: $t("t_11_1770300000012"),
     },
     password: {
       trigger: ["input", "blur"],
-      message: "请输入管理员密码",
+      message: $t("t_12_1770300000013"),
     },
     cert: {
       required: true,
       trigger: "input",
-      message: "请输入SSL证书",
+      message: $t("t_13_1770300000014"),
     },
     key: {
       required: true,
       trigger: "input",
-      message: "请输入SSL密钥",
+      message: $t("t_14_1770300000015"),
     },
   };
 
@@ -476,23 +476,23 @@ export const useGeneralSettingsController = () => {
    */
   const config = computed(() => {
     const options = [
-      useFormInputNumber("超时时间 (秒)", "timeout", { class: "w-full" }),
-      useFormInput("安全入口", "secure"),
-      useFormInput("管理员账号", "username"),
-      useFormInput("管理员密码", "password", {
+      useFormInputNumber($t("t_15_1770300000016"), "timeout", { class: "w-full" }),
+      useFormInput($t("t_16_1770300000017"), "secure"),
+      useFormInput($t("t_17_1770300000018"), "username"),
+      useFormInput($t("t_18_1770300000019"), "password", {
         type: "password",
         showPasswordOn: "click",
       }),
-      useFormInput("插件目录", "plugin_path"),
-      useFormSwitch("启用SSL", "https", {
+      useFormInput($t("t_19_1770300000020"), "plugin_path"),
+      useFormSwitch($t("t_20_1770300000021"), "https", {
         checkedValue: "1",
         uncheckedValue: "0",
       }),
     ];
     if (Number(generalSettings.value.https) === 1) {
       options.push(
-        useFormTextarea("SSL证书", "cert", { rows: 3 }),
-        useFormTextarea("SSL密钥", "key", { rows: 3 })
+        useFormTextarea($t("t_21_1770300000022"), "cert", { rows: 3 }),
+        useFormTextarea($t("t_22_1770300000023"), "key", { rows: 3 })
       );
     }
     return options;

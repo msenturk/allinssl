@@ -52,7 +52,7 @@ func AddWorkflow(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "添加成功")
+	public.SuccessMsg(c, public.T(c, "add.success"))
 	return
 }
 
@@ -72,7 +72,7 @@ func DelWorkflow(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 	return
 
 }
@@ -100,7 +100,7 @@ func UpdWorkflow(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "修改成功")
+	public.SuccessMsg(c, public.T(c, "update.success"))
 	return
 }
 
@@ -122,7 +122,7 @@ func UpdExecType(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "修改成功")
+	public.SuccessMsg(c, public.T(c, "update.success"))
 	return
 }
 
@@ -140,7 +140,7 @@ func UpdActive(c *gin.Context) {
 	form.ID = strings.TrimSpace(form.ID)
 	form.Active = strings.TrimSpace(form.Active)
 	if form.ID == "" {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 
@@ -149,7 +149,7 @@ func UpdActive(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "修改成功")
+	public.SuccessMsg(c, public.T(c, "update.success"))
 	return
 }
 
@@ -169,7 +169,7 @@ func ExecuteWorkflow(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "执行成功")
+	public.SuccessMsg(c, public.T(c, "execute.success"))
 	return
 }
 
@@ -189,7 +189,7 @@ func StopWorkflow(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "停止成功")
+	public.SuccessMsg(c, public.T(c, "stop.success"))
 	return
 }
 
@@ -251,6 +251,6 @@ func DelWorkflowHistory(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 	return
 }

@@ -21,7 +21,7 @@ func CreateRootCA(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "根证书创建成功")
+	public.SuccessMsg(c, public.T(c, "ca.root.create.success"))
 	return
 }
 
@@ -37,7 +37,7 @@ func CreateIntermediateCA(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "中间证书创建成功")
+	public.SuccessMsg(c, public.T(c, "ca.intermediate.create.success"))
 	return
 }
 
@@ -72,7 +72,7 @@ func DeleteCA(c *gin.Context) {
 		return
 	}
 	if form.Id <= 0 {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	err = private_ca.DeleteCA(form.Id)
@@ -80,7 +80,7 @@ func DeleteCA(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 	return
 }
 
@@ -96,7 +96,7 @@ func CreateLeafCert(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "证书创建成功")
+	public.SuccessMsg(c, public.T(c, "ca.leaf.create.success"))
 	return
 }
 
@@ -131,7 +131,7 @@ func DeleteLeafCert(c *gin.Context) {
 		return
 	}
 	if form.Id <= 0 {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	err = private_ca.DeleteLeafCert(form.Id)
@@ -139,7 +139,7 @@ func DeleteLeafCert(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 	return
 }
 
@@ -154,7 +154,7 @@ func DownloadCert(c *gin.Context) {
 		return
 	}
 	if form.Id <= 0 {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	certData, err := private_ca.GetCert(form.Id, form.Type)
@@ -163,7 +163,7 @@ func DownloadCert(c *gin.Context) {
 		return
 	}
 	if certData == nil {
-		public.FailMsg(c, "证书不存在")
+		public.FailMsg(c, public.T(c, "cert.not.found"))
 		return
 	}
 

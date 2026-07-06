@@ -37,9 +37,9 @@ export const useSettingsStore = defineStore('settings-store', () => {
 
 	// 标签页选项
 	const tabOptions = ref([
-		{ key: 'general', title: '常用设置', icon: 'SettingOutlined' },
-		{ key: 'notification', title: '告警通知', icon: 'BellOutlined' },
-		{ key: 'about', title: '关于我们', icon: 'InfoCircleOutlined' },
+		{ key: 'general', title: $t('t_0_1770300000001'), icon: 'SettingOutlined' },
+		{ key: 'notification', title: $t('t_1_1770300000002'), icon: 'BellOutlined' },
+		{ key: 'about', title: $t('t_2_1770300000003'), icon: 'InfoCircleOutlined' },
 	])
 
 	const generalSettings = ref<SystemSetting>({

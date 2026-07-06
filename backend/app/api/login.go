@@ -65,14 +65,14 @@ func Sign(c *gin.Context) {
 		// 登录错误次数超过5次，15分钟内禁止登录
 		if now.Sub(ErrEnd) < 15*time.Minute {
 			// c.JSON(http.StatusBadRequest, public.ResERR("登录次数过多，请15分钟后再试"))
-			public.FailMsg(c, "登录次数过多，请15分钟后再试")
+			public.FailMsg(c, public.T(c, "login.too.many"))
 			return
 		}
 		session.Delete("__loginErrEnd")
 	case ErrCount > 0:
 		if form.Code == "" {
 			// c.JSON(http.StatusBadRequest, public.ResERR("验证码错误1"))
-			public.FailMsg(c, "验证码错误1")
+			public.FailMsg(c, public.T(c, "captcha.error"))
 			return
 		} else {
 			// 这里添加验证码的逻辑
@@ -80,12 +80,12 @@ func Sign(c *gin.Context) {
 			if _verifyCode, ok := verifyCode.(string); ok {
 				if !strings.EqualFold(form.Code, _verifyCode) {
 					// c.JSON(http.StatusBadRequest, public.ResERR("验证码错误2"))
-					public.FailMsg(c, "验证码错误2")
+					public.FailMsg(c, public.T(c, "captcha.error"))
 					return
 				}
 			} else {
 				// c.JSON(http.StatusBadRequest, public.ResERR("验证码错误3"))
-				public.FailMsg(c, "验证码错误3")
+				public.FailMsg(c, public.T(c, "captcha.error"))
 				return
 			}
 		}
@@ -99,7 +99,7 @@ func Sign(c *gin.Context) {
 		// c.JSON(http.StatusBadRequest, public.ResERR("用户不存在"))
 		// 设置cookie
 		c.SetCookie("must_code", "1", 0, "/", "", false, false)
-		public.FailMsg(c, "用户不存在")
+		public.FailMsg(c, public.T(c, "user.not.found"))
 		return
 	}
 	// 判断密码是否正确
@@ -124,7 +124,7 @@ func Sign(c *gin.Context) {
 		// c.JSON(http.StatusBadRequest, public.ResERR("密码错误"))
 		// 设置cookie
 		c.SetCookie("must_code", "1", 0, "/", "", false, false)
-		public.FailMsg(c, "密码错误")
+		public.FailMsg(c, public.T(c, "password.error"))
 		return
 	}
 
@@ -137,7 +137,7 @@ func Sign(c *gin.Context) {
 	// c.JSON(http.StatusOK, public.ResOK(0, nil, "登录成功"))
 	// 设置cookie
 	c.SetCookie("must_code", "1", -1, "/", "", false, false)
-	public.SuccessMsg(c, "登录成功")
+	public.SuccessMsg(c, public.T(c, "login.success"))
 	return
 }
 
@@ -156,6 +156,6 @@ func SignOut(c *gin.Context) {
 	session.Delete("login")
 	_ = session.Save()
 	// c.JSON(http.StatusOK, public.ResOK(0, nil, "登出成功"))
-	public.SuccessMsg(c, "登出成功")
+	public.SuccessMsg(c, public.T(c, "logout.success"))
 	return
 }

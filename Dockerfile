@@ -30,7 +30,7 @@ COPY --from=builder /build/script/allinssl.sh /www/allinssl/allinssl.sh
 
 RUN chmod +x /www/allinssl/allinssl.sh
 
-ENV TZ=Asia/Shanghai
+ENV TZ=Europe/Istanbul
 RUN cat > /entrypoint.sh <<'EOF'
 #!/bin/sh
 if [ ! -f /www/allinssl/data/.initialized ]; then

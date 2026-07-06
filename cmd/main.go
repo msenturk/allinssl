@@ -28,6 +28,29 @@ var envVars = map[string]string{
 	"scheduler": "start",
 }
 
+// detectLocale detects the system language and returns "en" or "zh"
+func detectLocale() string {
+	lang := os.Getenv("LANG")
+	if lang == "" {
+		lang = os.Getenv("LC_ALL")
+	}
+	if lang == "" {
+		lang = os.Getenv("LANGUAGE")
+	}
+	if len(lang) >= 2 && lang[:2] == "zh" {
+		return "zh"
+	}
+	return "en"
+}
+
+// bilingual returns the appropriate string based on locale
+func bilingual(locale, en, zh string) string {
+	if locale == "zh" {
+		return zh
+	}
+	return en
+}
+
 /*
 				 _ooOoo_
 				o8888888o
@@ -53,6 +76,7 @@ var envVars = map[string]string{
 */
 
 func main() {
+	locale := detectLocale()
 	if len(os.Args) < 2 {
 		//fmt.Println(`请不要直接运行本程序`)
 		// start()
@@ -70,9 +94,9 @@ func main() {
 				url := fmt.Sprintf("%s://127.0.0.1:%s%s", http, public.Port, secure)
 				err := exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
 				if err != nil {
-					fmt.Println("无法打开浏览器，请手动访问：", url)
+					fmt.Println(bilingual(locale, "Cannot open browser, please visit manually: ", "无法打开浏览器，请手动访问："), url)
 				} else {
-					fmt.Println("正在打开浏览器，请稍候...", url)
+					fmt.Println(bilingual(locale, "Opening browser, please wait... ", "正在打开浏览器，请稍候..."), url)
 				}
 			}()
 			mainRun()
@@ -89,7 +113,26 @@ func main() {
 	case "start":
 		mainRun()
 	case "help":
-		fmt.Println(`
+		locale := detectLocale()
+		fmt.Println(bilingual(locale, `
+ALLinSSL Management Commands:
+start - Start ALLinSSL
+1 - Run ALLinSSL in background (Linux only)
+2 - Stop ALLinSSL
+3 - Restart ALLinSSL
+4 - Set secure entry
+5 - Set username
+6 - Set password
+7 - Set port
+8 - Stop web service
+9 - Start web service
+10 - Restart web service
+11 - Stop scheduler service
+12 - Start scheduler service
+13 - Restart scheduler service
+14 - Disable HTTPS
+15 - View panel address and user info
+`, `
 ALLinSSL 管理命令:
 start - 启动 ALLinSSL
 1 - 后台运行 ALLinSSL（仅支持linux）
@@ -107,7 +150,7 @@ start - 启动 ALLinSSL
 13 - 重启后台调度服务
 14 - 关闭 HTTPS
 15 - 查看面板地址和用户信息
-`)
+`))
 	case "1":
 		fmt.Println("Starting ALLinSSL...")
 		if checkRun() {
@@ -141,7 +184,7 @@ start - 启动 ALLinSSL
 		if len(os.Args) > 2 {
 			secure = os.Args[2]
 		} else {
-			fmt.Print("请输入安全入口: ")
+			fmt.Print(bilingual(locale, "Enter secure entry: ", "请输入安全入口: "))
 			fmt.Scanln(&secure)
 		}
 		if secure != "" && secure[0] != '/' {
@@ -154,17 +197,17 @@ start - 启动 ALLinSSL
 		}
 		envVars["web"] = "restart"
 		err = control()
-		fmt.Println("安全入口设置成功:", secure)
+		fmt.Println(bilingual(locale, "Secure entry set successfully: ", "安全入口设置成功:"), secure)
 	case "5":
 		var input string
 		if len(os.Args) > 2 {
 			input = os.Args[2]
 		} else {
-			fmt.Print("请输入用户名: ")
+			fmt.Print(bilingual(locale, "Enter username: ", "请输入用户名: "))
 			fmt.Scanln(&input)
 		}
 		if len(input) < 5 {
-			fmt.Println("用户名至少需要5位")
+			fmt.Println(bilingual(locale, "Username must be at least 5 characters", "用户名至少需要5位"))
 			return
 		}
 		s, err := public.NewSqlite("data/settings.db", "")
@@ -181,17 +224,17 @@ start - 启动 ALLinSSL
 		}
 		envVars["web"] = "restart"
 		err = control()
-		fmt.Println("用户名设置成功:", input)
+		fmt.Println(bilingual(locale, "Username set successfully: ", "用户名设置成功:"), input)
 	case "6":
 		var input string
 		if len(os.Args) > 2 {
 			input = os.Args[2]
 		} else {
-			fmt.Print("请输入密码: ")
+			fmt.Print(bilingual(locale, "Enter password: ", "请输入密码: "))
 			fmt.Scanln(&input)
 		}
 		if len(input) < 8 {
-			fmt.Println("密码至少需要8位")
+			fmt.Println(bilingual(locale, "Password must be at least 8 characters", "密码至少需要8位"))
 			return
 		}
 		s, err := public.NewSqlite("data/settings.db", "")
@@ -225,22 +268,22 @@ start - 启动 ALLinSSL
 		}
 		envVars["web"] = "restart"
 		err = control()
-		fmt.Println("密码设置成功:", input)
+		fmt.Println(bilingual(locale, "Password set successfully: ", "密码设置成功:"), input)
 	case "7":
 		var input string
 		if len(os.Args) > 2 {
 			input = os.Args[2]
 		} else {
-			fmt.Print("请输入端口号: ")
+			fmt.Print(bilingual(locale, "Enter port: ", "请输入端口号: "))
 			fmt.Scanln(&input)
 		}
-		port, err := strconv.Atoi(input) // 转换成整数
+		port, err := strconv.Atoi(input) // convert to integer
 		if err != nil {
-			fmt.Println("端口号必须是数字！")
+			fmt.Println(bilingual(locale, "Port must be a number!", "端口号必须是数字！"))
 			return
 		}
 		if port < 1 || port > 65535 {
-			fmt.Println("端口号必须在 1 到 65535 之间！")
+			fmt.Println(bilingual(locale, "Port must be between 1 and 65535!", "端口号必须在 1 到 65535 之间！"))
 			return
 		}
 		err = public.UpdateSetting("port", input)
@@ -248,7 +291,7 @@ start - 启动 ALLinSSL
 			fmt.Println("Error updating setting:", err)
 			return
 		}
-		fmt.Println("端口号设置成功:", input)
+		fmt.Println(bilingual(locale, "Port set successfully: ", "端口号设置成功:"), input)
 		envVars["web"] = "restart"
 		control()
 	case "8":
@@ -256,38 +299,38 @@ start - 启动 ALLinSSL
 		if control() != nil {
 			return
 		}
-		fmt.Println("web服务已停止")
+		fmt.Println(bilingual(locale, "Web service stopped", "web服务已停止"))
 	case "9":
 		envVars["web"] = "start"
 		if control() != nil {
 			return
 		}
-		fmt.Println("web服务已启动")
+		fmt.Println(bilingual(locale, "Web service started", "web服务已启动"))
 	case "10":
 		envVars["web"] = "restart"
 		if control() != nil {
 			return
 		}
-		fmt.Println("已重启web服务")
+		fmt.Println(bilingual(locale, "Web service restarted", "已重启web服务"))
 	case "11":
 		envVars["scheduler"] = "stop"
 		if control() != nil {
 			return
 		}
-		fmt.Println("后台调度服务已停止")
+		fmt.Println(bilingual(locale, "Scheduler service stopped", "后台调度服务已停止"))
 	case "12":
 		envVars["scheduler"] = "start"
 		if control() != nil {
 			return
 		}
-		fmt.Println("后台调度服务已开启")
+		fmt.Println(bilingual(locale, "Scheduler service started", "后台调度服务已开启"))
 
 	case "13":
 		envVars["scheduler"] = "restart"
 		if control() != nil {
 			return
 		}
-		fmt.Println("已重启后台调度服务")
+		fmt.Println(bilingual(locale, "Scheduler service restarted", "已重启后台调度服务"))
 
 	case "14":
 		err := public.UpdateSetting("https", "0")
@@ -337,15 +380,20 @@ start - 启动 ALLinSSL
 			return
 		}
 
-		fmt.Printf(`
+		fmt.Printf(bilingual(locale, `
+ Public Panel Address:    %s
+ Private Panel Address:   %s
+ Username:    %s
+ Password:    ********
+`, `
  外网面板地址:      %s
  内网面板地址:      %s
  用户名:      %s
  密码:       ********
-`,
+`),
 			publicAddr, localAddr, username)
 	default:
-		fmt.Println("无效的命令")
+		fmt.Println(bilingual(locale, "Invalid command", "无效的命令"))
 	}
 }
 

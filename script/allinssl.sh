@@ -1,11 +1,28 @@
 #!/bin/bash
 
+# Detect language
+LANG=${LANG:-en_US}
+if [[ $LANG == zh_* ]]; then
+    LANG="zh"
+else
+    LANG="en"
+fi
+
+# Bilingual helper
+bilingual() {
+    if [ "$LANG" = "zh" ]; then
+        echo "$2"
+    else
+        echo "$1"
+    fi
+}
+
 # 设置工作目录
 WORK_DIR="/www/allinssl"
 
 # 检查工作目录是否存在
 if [ ! -d "$WORK_DIR" ]; then
-  echo "目录 $WORK_DIR 不存在，正在创建..."
+  bilingual "Directory $WORK_DIR does not exist, creating..." "目录 $WORK_DIR 不存在，正在创建..."
   mkdir -p "$WORK_DIR"
 fi
 
@@ -15,34 +32,57 @@ cd "$WORK_DIR" || exit
 # 检查二进制文件是否存在
 BINARY_FILE="allinssl"
 if [ ! -f "$BINARY_FILE" ]; then
-  echo "二进制文件 $BINARY_FILE 不存在，请确保已编译并放置在 $WORK_DIR 目录下。"
+  bilingual "Binary file $BINARY_FILE does not exist. Please ensure it is compiled and placed in $WORK_DIR." "二进制文件 $BINARY_FILE 不存在，请确保已编译并放置在 $WORK_DIR 目录下。"
   exit 1
 fi
 
 if [ $# -eq 0 ]; then
-  echo "=========== ALLinSSL 控制台 ==========="
-  echo "1: 启动服务"
-  echo "2: 停止服务"
-  echo "3: 重启服务"
-  echo "4: 修改安全入口"
-  echo "5: 修改用户名"
-  echo "6: 修改密码"
-  echo "7: 修改端口"
-  echo "8: 关闭web服务"
-  echo "9: 开启web服务"
-  echo "10: 重启web服务"
-  echo "11: 关闭后台自动调度"
-  echo "12: 开启后台自动调度"
-  echo "13: 重启后台自动调度"
-  echo "14: 关闭https"
-  echo "15: 获取面板地址"
-  echo "16: 修复/更新ALLinSSL到最新版本（文件覆盖安装）"
-  echo "17: 卸载ALLinSSL"
-  echo "========================================"
-  read -p "请输入操作编号 (1-17): " user_input
+  if [ "$LANG" = "zh" ]; then
+    echo "=========== ALLinSSL 控制台 ==========="
+    echo "1: 启动服务"
+    echo "2: 停止服务"
+    echo "3: 重启服务"
+    echo "4: 修改安全入口"
+    echo "5: 修改用户名"
+    echo "6: 修改密码"
+    echo "7: 修改端口"
+    echo "8: 关闭web服务"
+    echo "9: 开启web服务"
+    echo "10: 重启web服务"
+    echo "11: 关闭后台自动调度"
+    echo "12: 开启后台自动调度"
+    echo "13: 重启后台自动调度"
+    echo "14: 关闭https"
+    echo "15: 获取面板地址"
+    echo "16: 修复/更新ALLinSSL到最新版本（文件覆盖安装）"
+    echo "17: 卸载ALLinSSL"
+    echo "========================================"
+    read -p "请输入操作编号 (1-17): " user_input
+  else
+    echo "=========== ALLinSSL Console ==========="
+    echo "1:  Start service"
+    echo "2:  Stop service"
+    echo "3:  Restart service"
+    echo "4:  Set secure entry"
+    echo "5:  Set username"
+    echo "6:  Set password"
+    echo "7:  Set port"
+    echo "8:  Stop web service"
+    echo "9:  Start web service"
+    echo "10: Restart web service"
+    echo "11: Stop background scheduler"
+    echo "12: Start background scheduler"
+    echo "13: Restart background scheduler"
+    echo "14: Disable HTTPS"
+    echo "15: Get panel address"
+    echo "16: Update ALLinSSL to latest version (overwrite install)"
+    echo "17: Uninstall ALLinSSL"
+    echo "========================================="
+    read -p "Enter operation number (1-17): " user_input
+  fi
 
   if [[ ! "$user_input" =~ ^([1-9]|1[0-7])$ ]]; then
-    echo "❌ 非法操作编号：$user_input"
+    bilingual "Invalid operation number: $user_input" "❌ 非法操作编号：$user_input"
     exit 1
   fi
 
@@ -62,7 +102,7 @@ function update_allinssl() {
     elif [[ "$ARCH" == "aarch64" ]]; then
         local url="${node_host}/bin/allinssl-Linux-aarch64.tar.gz"
     else
-        echo "不支持$ARCH"
+        bilingual "Unsupported architecture: $ARCH" "不支持$ARCH"
         exit 1
     fi
     local target_dir="${WORK_DIR}"
@@ -109,11 +149,11 @@ function update_allinssl() {
                 ${SUDO} unzip -q "$temp_file" -d "$target_dir"
                 ;;
             *)
-                echo -e "${RED}${CROSS} 不支持的压缩格式: ${temp_file##*.}${NC}"
+                echo -e "${RED}${CROSS} $(bilingual "Unsupported compression format: ${temp_file##*.}" "不支持的压缩格式: ${temp_file##*.}")${NC}"
                 exit 1
                 ;;
         esac || {
-            echo -e "${RED}${CROSS} 解压失败，请检查文件完整性${NC}"
+            echo -e "${RED}${CROSS} $(bilingual "Extraction failed, please check file integrity" "解压失败，请检查文件完整性")${NC}"
             exit 1
         }
     }
@@ -231,54 +271,47 @@ function set_firewall(){
 
 # 判断特殊操作
 if [ "$1" == "16" ]; then
-  echo "⚠️ 正在准备执行 ALLinSSL 更新操作..."
-  read -p "是否继续更新？(y/n): " confirm
+  bilingual "Preparing to update ALLinSSL..." "⚠️ 正在准备执行 ALLinSSL 更新操作..."
+  bilingual "Continue update? (y/n): " "是否继续更新？(y/n): " | read -p "" confirm
   if [[ "$confirm" != "y" && "$confirm" != "Y" ]]; then
-    echo "已取消更新操作。"
+    bilingual "Update cancelled." "已取消更新操作。"
     exit 0
   fi
-  echo "✅ 已确认，执行更新操作..."
+  bilingual "Confirmed, executing update..." "✅ 已确认，执行更新操作..."
   update_allinssl
-  echo "ALLinSSL 更新完成！"
+  bilingual "ALLinSSL update complete!" "ALLinSSL 更新完成！"
   exit 0
 elif [ "$1" == "17" ]; then
-  echo "⚠️ 正在停止 ALLinSSL 服务..."
+  bilingual "Stopping ALLinSSL service..." "⚠️ 正在停止 ALLinSSL 服务..."
   "./$BINARY_FILE" 2
-  echo "⚠️ 正在准备执行 ALLinSSL 卸载操作..."
-  read -p "是否确认卸载 ALLinSSL？这将删除相关组件，此操作不可逆！(y/n): " confirm
+  bilingual "Preparing to uninstall ALLinSSL..." "⚠️ 正在准备执行 ALLinSSL 卸载操作..."
+  bilingual "Confirm uninstall ALLinSSL? This will remove all components and is irreversible! (y/n): " "是否确认卸载 ALLinSSL？这将删除相关组件，此操作不可逆！(y/n): " | read -p "" confirm
   if [[ "$confirm" != "y" && "$confirm" != "Y" ]]; then
-    echo "已取消卸载操作。"
+    bilingual "Uninstall cancelled." "已取消卸载操作。"
     exit 0
   fi
 
-  # 可在此插入卸载逻辑（如删除文件、清除服务等）
-  echo "✅ 已确认，执行卸载操作..."
-  # 删除工作目录
+  bilingual "Confirmed, executing uninstall..." "✅ 已确认，执行卸载操作..."
   rm -rf "$WORK_DIR"
-  # 删除软链接
   rm -f /usr/bin/allinssl
   rm -f /usr/bin/aisl
-  echo "ALLinSSL 卸载完成！"
+  bilingual "ALLinSSL uninstall complete!" "ALLinSSL 卸载完成！"
   exit 0
 elif [ "$1" == "7" ]; then
-  # 先调用二进制程序修改端口
   "./$BINARY_FILE" "$@"
-  
-  # 获取修改后的端口
+
   panelPort=$("./$BINARY_FILE" 15 | grep -o ":[0-9]\+" | grep -o "[0-9]\+" | head -n 1)
-  echo "检测到新的端口: ${panelPort}"
-  
-  # 放行新端口
+  bilingual "Detected new port: ${panelPort}" "检测到新的端口: ${panelPort}"
+
   get_pack_manager
   if should_set_firewall; then
-      echo "正在放行端口 ${panelPort}..."
+      bilingual "Opening port ${panelPort}..." "正在放行端口 ${panelPort}..."
       set_firewall
   fi
-  
-  echo "✅ 端口修改并放行完成！"
+
+  bilingual "Port changed and firewall updated!" "✅ 端口修改并放行完成！"
   exit 0
 elif [ "$1" == "status" ]; then
-  # 检查服务状态
   exit 0
 fi
 

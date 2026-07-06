@@ -64,15 +64,15 @@ func AddAccess(c *gin.Context) {
 	}
 	form.Name = strings.TrimSpace(form.Name)
 	if form.Name == "" {
-		public.FailMsg(c, "名称不能为空")
+		public.FailMsg(c, public.T(c, "name.required"))
 		return
 	}
 	if form.Type == "" {
-		public.FailMsg(c, "类型不能为空")
+		public.FailMsg(c, public.T(c, "type.required"))
 		return
 	}
 	if form.Config == "" {
-		public.FailMsg(c, "配置不能为空")
+		public.FailMsg(c, public.T(c, "config.required"))
 		return
 	}
 	err = access.AddAccess(form.Config, form.Name, form.Type)
@@ -80,7 +80,7 @@ func AddAccess(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "添加成功")
+	public.SuccessMsg(c, public.T(c, "add.success"))
 	return
 
 }
@@ -98,11 +98,11 @@ func UpdateAccess(c *gin.Context) {
 	}
 	form.Name = strings.TrimSpace(form.Name)
 	if form.Name == "" {
-		public.FailMsg(c, "名称不能为空")
+		public.FailMsg(c, public.T(c, "name.required"))
 		return
 	}
 	if form.Config == "" {
-		public.FailMsg(c, "配置不能为空")
+		public.FailMsg(c, public.T(c, "config.required"))
 		return
 	}
 	err = access.UpdateAccess(form.ID, form.Config, form.Name)
@@ -110,7 +110,7 @@ func UpdateAccess(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "修改成功")
+	public.SuccessMsg(c, public.T(c, "update.success"))
 	return
 
 }
@@ -126,7 +126,7 @@ func DelAccess(c *gin.Context) {
 	}
 	form.ID = strings.TrimSpace(form.ID)
 	if form.ID == "" {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	err = access.DelAccess(form.ID)
@@ -134,7 +134,7 @@ func DelAccess(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 	return
 }
 
@@ -195,23 +195,23 @@ func AddEAB(c *gin.Context) {
 	form.CA = strings.TrimSpace(form.CA)
 	form.Mail = strings.TrimSpace(form.Mail)
 	if form.Name == "" {
-		public.FailMsg(c, "名称不能为空")
+		public.FailMsg(c, public.T(c, "name.required"))
 		return
 	}
 	if form.Kid == "" {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	if form.HmacEncoded == "" {
-		public.FailMsg(c, "HmacEncoded不能为空")
+		public.FailMsg(c, public.T(c, "hmac.required"))
 		return
 	}
 	if form.CA == "" {
-		public.FailMsg(c, "CA不能为空")
+		public.FailMsg(c, public.T(c, "ca.required"))
 		return
 	}
 	if form.Mail == "" {
-		public.FailMsg(c, "Email不能为空")
+		public.FailMsg(c, public.T(c, "email.required"))
 		return
 	}
 	err = access.AddEAB(form.Name, form.Kid, form.HmacEncoded, form.CA, form.Mail)
@@ -219,7 +219,7 @@ func AddEAB(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "添加成功")
+	public.SuccessMsg(c, public.T(c, "add.success"))
 	return
 }
 
@@ -243,30 +243,30 @@ func UpdEAB(c *gin.Context) {
 	form.CA = strings.TrimSpace(form.CA)
 	form.Mail = strings.TrimSpace(form.Mail)
 	if form.Name == "" {
-		public.FailMsg(c, "名称不能为空")
+		public.FailMsg(c, public.T(c, "name.required"))
 		return
 	}
 	if form.Kid == "" {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	if form.HmacEncoded == "" {
-		public.FailMsg(c, "HmacEncoded不能为空")
+		public.FailMsg(c, public.T(c, "hmac.required"))
 		return
 	}
 	if form.CA == "" {
-		public.FailMsg(c, "CA不能为空")
+		public.FailMsg(c, public.T(c, "ca.required"))
 		return
 	}
 	if form.Mail == "" {
-		public.FailMsg(c, "mail不能为空")
+		public.FailMsg(c, public.T(c, "mail.required"))
 		return
 	}
 	err = access.UpdEAB(form.ID, form.Name, form.Kid, form.HmacEncoded, form.CA, form.Mail)
 	if err != nil {
 		public.FailMsg(c, err.Error())
 	}
-	public.SuccessMsg(c, "修改成功")
+	public.SuccessMsg(c, public.T(c, "update.success"))
 	return
 }
 
@@ -281,7 +281,7 @@ func DelEAB(c *gin.Context) {
 	}
 	form.ID = strings.TrimSpace(form.ID)
 	if form.ID == "" {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	err = access.DelEAB(form.ID)
@@ -289,7 +289,7 @@ func DelEAB(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 	return
 }
 
@@ -304,7 +304,7 @@ func TestAccess(c *gin.Context) {
 		return
 	}
 	if form.Type == "" {
-		public.FailMsg(c, "类型不能为空")
+		public.FailMsg(c, public.T(c, "type.required"))
 		return
 	}
 
@@ -331,7 +331,7 @@ func TestAccess(c *gin.Context) {
 	case "baidu":
 		result = deploy.BaiduyunAPITest(form.ID)
 	default:
-		public.FailMsg(c, "不支持测试的提供商")
+		public.FailMsg(c, public.T(c, "unsupported.test.provider"))
 		return
 	}
 
@@ -340,7 +340,7 @@ func TestAccess(c *gin.Context) {
 		return
 	}
 
-	public.SuccessMsg(c, "请求测试成功！")
+	public.SuccessMsg(c, public.T(c, "test.success"))
 	return
 }
 
@@ -365,7 +365,7 @@ func GetSiteList(c *gin.Context) {
 	case "1panel-site":
 		siteList, err = deploy.OnePanelSiteList(form.ID)
 	default:
-		public.FailMsg(c, "不支持的提供商")
+		public.FailMsg(c, public.T(c, "unsupported.provider"))
 	}
 
 	if err != nil {
@@ -387,7 +387,7 @@ func GetPluginActions(c *gin.Context) {
 	}
 	form.Name = strings.TrimSpace(form.Name)
 	if form.Name == "" {
-		public.FailMsg(c, "插件名称不能为空")
+		public.FailMsg(c, public.T(c, "plugin.name.required"))
 		return
 	}
 	data, err := plugin.GetActions(form.Name)
@@ -420,7 +420,7 @@ func GetPluginRawMetadata(c *gin.Context) {
 	}
 	form.Name = strings.TrimSpace(form.Name)
 	if form.Name == "" {
-		public.FailMsg(c, "插件名称不能为空")
+		public.FailMsg(c, public.T(c, "plugin.name.required"))
 		return
 	}
 	data, err := plugin.GetPluginRawMetadata(form.Name)

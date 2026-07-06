@@ -43,7 +43,7 @@ func AddReport(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "添加成功")
+	public.SuccessMsg(c, public.T(c, "add.success"))
 	return
 }
 
@@ -63,7 +63,7 @@ func UpdReport(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "修改成功")
+	public.SuccessMsg(c, public.T(c, "update.success"))
 	return
 }
 
@@ -81,7 +81,7 @@ func DelReport(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 }
 
 func NotifyTest(c *gin.Context) {
@@ -98,5 +98,5 @@ func NotifyTest(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "发送成功")
+	public.SuccessMsg(c, public.T(c, "send.success"))
 }

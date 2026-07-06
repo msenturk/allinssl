@@ -22,11 +22,11 @@ func AddAccount(c *gin.Context) {
 	}
 	form.Email = strings.TrimSpace(form.Email)
 	if form.Email == "" {
-		public.FailMsg(c, "邮件不能为空")
+		public.FailMsg(c, public.T(c, "email.required"))
 		return
 	}
 	if form.CA == "" {
-		public.FailMsg(c, "CA不能为空")
+		public.FailMsg(c, public.T(c, "ca.required"))
 		return
 	}
 	err = apply.AddAccount(form.Email, form.CA, form.Kid, form.HmacEncoded, form.CADirURL)
@@ -34,7 +34,7 @@ func AddAccount(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "添加成功")
+	public.SuccessMsg(c, public.T(c, "add.success"))
 	return
 }
 
@@ -49,7 +49,7 @@ func DelAccount(c *gin.Context) {
 	}
 	form.ID = strings.TrimSpace(form.ID)
 	if form.ID == "" {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 
@@ -58,7 +58,7 @@ func DelAccount(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "删除成功")
+	public.SuccessMsg(c, public.T(c, "delete.success"))
 	return
 }
 
@@ -78,16 +78,16 @@ func UpdateAccount(c *gin.Context) {
 	}
 	form.ID = strings.TrimSpace(form.ID)
 	if form.ID == "" {
-		public.FailMsg(c, "ID不能为空")
+		public.FailMsg(c, public.T(c, "id.required"))
 		return
 	}
 	form.Email = strings.TrimSpace(form.Email)
 	if form.Email == "" {
-		public.FailMsg(c, "邮件不能为空")
+		public.FailMsg(c, public.T(c, "email.required"))
 		return
 	}
 	if form.CA == "" {
-		public.FailMsg(c, "CA不能为空")
+		public.FailMsg(c, public.T(c, "ca.required"))
 		return
 	}
 
@@ -96,7 +96,7 @@ func UpdateAccount(c *gin.Context) {
 		public.FailMsg(c, err.Error())
 		return
 	}
-	public.SuccessMsg(c, "更新成功")
+	public.SuccessMsg(c, public.T(c, "update.success"))
 	return
 }
 

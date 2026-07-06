@@ -31,7 +31,8 @@ import { useMediaQuery } from '@vueuse/core' // 引入 useMediaQuery
 import { useThemeCssVar, useTheme } from "@baota/naive-ui/theme";
 import { useController } from "./useController";
 // 内部模块导入 - 工具函数
-import { $t } from '@locales/index'
+import { $t, locale, localeOptions } from '@locales/index'
+import LanguageSelector from '@/components/LanguageSelector'
 // 内部模块导入 - 样式
 import styles from './index.module.css'
 // 内部模块导入 - API
@@ -326,12 +327,13 @@ export default defineComponent({
                           </NIcon>
                         </div>
                       ),
-                      default: () => <span>展开主菜单</span>,
+                      default: () => <span>{$t("t_3_1744098802647")}</span>,
                     }}
                   </NTooltip>
                 </div>
               )}
               <div class={styles.systemInfo}>
+                <LanguageSelector />
                 <div class={styles.themeSelector}>
                   <NDropdown
                     trigger="click"

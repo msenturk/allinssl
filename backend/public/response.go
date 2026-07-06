@@ -1,6 +1,9 @@
 package public
 
-import "github.com/gin-gonic/gin"
+import (
+	"ALLinSSL/backend/i18n"
+	"github.com/gin-gonic/gin"
+)
 
 type Response struct {
 	Code    int    `json:"code"`
@@ -8,6 +11,11 @@ type Response struct {
 	Data    any    `json:"data"`
 	Message string `json:"message"`
 	Status  bool   `json:"status"`
+}
+
+// T translates a message key using the locale from gin.Context.
+func T(c *gin.Context, key string, args ...interface{}) string {
+	return i18n.T(c, key, args...)
 }
 
 func SuccessMsg(c *gin.Context, msg string) {
